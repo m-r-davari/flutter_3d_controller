@@ -16,6 +16,7 @@ Notably, when testing **other available packages**, users may experience **gestu
 - macOS **beta** version
 - Load 3D model from assets
 - Load 3D model from URL
+- Load 3D model from device storage
 - Change 3D models by setState
 - Gesture interceptor (Prevents gesture recognizers from malfunctioning)
 - Controller model loading value listener
@@ -167,7 +168,8 @@ Flutter3DViewer(
     controller: controller,
     src: 'assets/business_man.glb', //3D model with different animations
     //src: 'assets/sheen_chair.glb', //3D model with different textures
-    //src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', // 3D model from URL
+    //src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', //3D model from URL
+    //src:  Uri.file(localPath).toString(), //3D model from device storage
 )
 ```
 

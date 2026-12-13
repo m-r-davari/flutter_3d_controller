@@ -1,11 +1,12 @@
 // This is a generated file; do not edit or check into version control.
-FLUTTER_ROOT=/Users/faraz/flutter_sdk_v3.27.1
+FLUTTER_ROOT=/Users/faraz/flutter_sdks/flutter_sdk_v3.47.0
 FLUTTER_APPLICATION_PATH=/Users/faraz/StudioProjects/flutter_3d_controller
+FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=/Users/faraz/StudioProjects/flutter_3d_controller/ios/Flutter/ephemeral/Packages/.packages/FlutterFramework
 COCOAPODS_PARALLEL_CODE_SIGN=true
 FLUTTER_TARGET=lib/main.dart
 FLUTTER_BUILD_DIR=build
-FLUTTER_BUILD_NAME=2.2.0
-FLUTTER_BUILD_NUMBER=2.2.0
+FLUTTER_BUILD_NAME=2.3.0
+FLUTTER_BUILD_NUMBER=2.3.0
 EXCLUDED_ARCHS[sdk=iphonesimulator*]=i386
 EXCLUDED_ARCHS[sdk=iphoneos*]=armv7
 DART_OBFUSCATION=false
