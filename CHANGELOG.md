@@ -1,3 +1,14 @@
+## v2.4.0
+
+### Features
+* Add WebAssembly (Wasm) support for Flutter web apps.
+
+### Fixes
+* Fix model asset paths on the web build.
+* Fix local file paths for models loaded from device storage.
+
+
+
 ## v2.3.0
 
 ### Features

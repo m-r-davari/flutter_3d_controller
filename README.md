@@ -210,7 +210,7 @@ Flutter3DViewer.obj(
 
 ```yaml
 dependencies:
-  flutter_3d_controller: ^2.3.0
+  flutter_3d_controller: ^2.4.0
 ```
 
 ### `AndroidManifest.xml` (Android only)
