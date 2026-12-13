@@ -171,6 +171,7 @@ Flutter3DViewer(
     //src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', //3D model from URL
     //src:  Uri.file(localPath).toString(), //3D model from device storage
     ///'localPath' is the absolute path to a 3D model file on the device.
+    /// Note: Handle any required storage permissions in your app.
 )
 ```
 
