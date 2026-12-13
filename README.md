@@ -170,6 +170,7 @@ Flutter3DViewer(
     //src: 'assets/sheen_chair.glb', //3D model with different textures
     //src: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb', //3D model from URL
     //src:  Uri.file(localPath).toString(), //3D model from device storage
+    ///'localPath' is the absolute path to a 3D model file on the device.
 )
 ```
 
