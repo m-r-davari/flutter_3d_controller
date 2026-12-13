@@ -1,7 +1,13 @@
-// ignore_for_file: avoid_web_libraries_in_flutter
+import 'dart:js_interop';
+
 import 'package:flutter_3d_controller/src/core/exception/flutter_3d_controller_exception.dart';
 import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_datasource.dart';
-import 'dart:js' as js;
+
+@JS('customEvaluate')
+external void _evaluate(String code);
+
+@JS('customEvaluateWithResult')
+external JSArray<JSAny?> _evaluateWithResult(String code);
 
 class Flutter3DDatasource implements IFlutter3DDatasource {
   final String _viewerId;
@@ -153,16 +159,14 @@ class Flutter3DDatasource implements IFlutter3DDatasource {
 
   @override
   void executeCustomJsCode(String code) {
-    js.context.callMethod(
-      "customEvaluate",
-      [code],
-    );
+    _evaluate(code);
   }
 
   @override
   Future<dynamic> executeCustomJsCodeWithResult(String code) async {
-    final js.JsArray<dynamic> result =
-        await js.context.callMethod("customEvaluateWithResult", [code]);
-    return result.toList();
+    return _evaluateWithResult(code)
+        .toDart
+        .map((value) => value.dartify())
+        .toList();
   }
 }

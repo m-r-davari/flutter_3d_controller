@@ -1,5 +1,5 @@
 import 'package:flutter_3d_controller/src/data/datasources/flutter_3d_datasource_mobile.dart'
-    if (dart.library.js) "package:flutter_3d_controller/src/data/datasources/flutter_3d_datasource_web.dart";
+    if (dart.library.js_interop) "package:flutter_3d_controller/src/data/datasources/flutter_3d_datasource_web.dart";
 
 abstract class IFlutter3DDatasource {
   /// Causes animations to be played, Can be use to switch animations as well.
