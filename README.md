@@ -13,7 +13,8 @@ Notably, when testing **other available packages**, users may experience **gestu
 ## Features
 
 - Mobile and Web **stable** version (fully support **glb**, **gltf** and **obj** format)
-- macOS **beta** version
+- Support Wasm 🆕
+- macOS version
 - Load 3D model from assets
 - Load 3D model from URL
 - Load 3D model from device storage
@@ -30,9 +31,9 @@ Notably, when testing **other available packages**, users may experience **gestu
 - Reset animation
 - Stop animation
 - Get available animations list
-- Start rotation & set speed 🆕
-- Pause rotation 🆕
-- Stop rotation 🆕
+- Start rotation & set speed
+- Pause rotation
+- Stop rotation
 - Switch between textures
 - Get available textures list
 - Set camera target
