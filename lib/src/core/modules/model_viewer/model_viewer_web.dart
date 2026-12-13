@@ -1,13 +1,17 @@
 // ignore_for_file: avoid_web_libraries_in_flutter
 import 'dart:async';
+import 'dart:html' as html;
+import 'dart:ui_web' as ui_web;
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
+
 import 'html_builder.dart';
 import 'model_viewer.dart';
-import 'dart_ui_web_fake.dart' if (dart.library.ui_web) 'dart:ui_web' as ui_web;
-import 'dart:html' as html;
 
 class ModelViewerState extends State<ModelViewer> {
+  static Future<Set<String>>? _assetKeys;
+
   bool _isLoading = true;
   String _uniqueViewType = UniqueKey().toString();
   html.DivElement? htmlWebElement;
@@ -56,12 +60,38 @@ class ModelViewerState extends State<ModelViewer> {
     }
   }
 
+  Future<Set<String>> _loadAssetKeys() async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    return manifest.listAssets().toSet();
+  }
+
+  Future<String> _resolveModelSrc(String src) async {
+    final uri = Uri.tryParse(src);
+    if (uri == null || uri.hasScheme || src.startsWith('/')) {
+      return src;
+    }
+
+    final keys = await (_assetKeys ??= _loadAssetKeys());
+    const prefix = 'assets/';
+    // Prefer a previously valid web URL when both interpretations exist.
+    if (src.startsWith(prefix) && keys.contains(src.substring(prefix.length))) {
+      return src;
+    }
+
+    return keys.contains(src) ? ui_web.assetManager.getAssetUrl(src) : src;
+  }
+
   /// To generate the HTML code for using the model viewer.
   Future<void> _generateModelViewerHtml() async {
+    final viewType = _uniqueViewType;
+    final src = await _resolveModelSrc(widget.src);
     final htmlTemplate = await rootBundle.loadString(
         'packages/flutter_3d_controller/assets/model_viewer_template.html');
 
-    final htmlStr = _buildHTML(htmlTemplate);
+    if (!mounted || viewType != _uniqueViewType) {
+      return;
+    }
+    final htmlStr = _buildHTML(htmlTemplate, src);
 
     ui_web.platformViewRegistry.registerViewFactory(
       'model-viewer-html-$_uniqueViewType',
@@ -111,8 +141,8 @@ class ModelViewerState extends State<ModelViewer> {
     setState(() => _isLoading = false);
   }
 
-  String _buildHTML(final String htmlTemplate) {
-    if (widget.src.startsWith('file://')) {
+  String _buildHTML(String htmlTemplate, String src) {
+    if (src.startsWith('file://')) {
       // Local file URL can't be used in Flutter web.
       debugPrint("file:// URL scheme can't be used in Flutter web.");
       throw ArgumentError("file:// URL scheme can't be used in Flutter web.");
@@ -124,7 +154,7 @@ class ModelViewerState extends State<ModelViewer> {
         '',
       ),
       // Attributes
-      src: widget.src,
+      src: src,
       alt: widget.alt,
       poster: widget.poster,
       loading: widget.loading,
