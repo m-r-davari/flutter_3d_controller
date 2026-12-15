@@ -264,6 +264,21 @@ Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so
 </head>
 ```
 
+To load meshopt-compressed (`EXT_meshopt_compression`) models on the web, also point model-viewer at the meshopt decoder that ships with this package:
+
+```html
+<head>
+  <!-- Other stuff -->
+    <script type="module" src="./assets/packages/flutter_3d_controller/assets/model_viewer.min.js" defer></script>
+    <script>
+      self.ModelViewerElement = self.ModelViewerElement || {};
+      self.ModelViewerElement.meshoptDecoderLocation = './assets/packages/flutter_3d_controller/assets/meshopt_decoder.min.js';
+    </script>
+</head>
+```
+
+On Android, iOS and macOS the bundled decoder is used automatically.
+
 ### `Outgoing Connections(Client)` (macOS only)
 
 For loading 3D models in *macOS* you need to configure the macOS App Sandbox by *enabling* the `Outgoing Connections (Client)` option in your `MacOS` XCode Project, under `Runner > Signing & Capabilities`.
