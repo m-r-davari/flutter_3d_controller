@@ -1,7 +1,13 @@
-// ignore_for_file: avoid_web_libraries_in_flutter
+import 'dart:js_interop';
+
 import 'package:flutter_3d_controller/src/core/exception/flutter_3d_controller_exception.dart';
 import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_datasource.dart';
-import 'dart:js' as js;
+
+@JS('customEvaluate')
+external void _evaluate(String code);
+
+@JS('customEvaluateWithResult')
+external JSArray<JSAny?> _evaluateWithResult(String code);
 
 class Flutter3DDatasource implements IFlutter3DDatasource {
   final String _viewerId;
@@ -118,22 +124,49 @@ class Flutter3DDatasource implements IFlutter3DDatasource {
   void resetCameraOrbit() {
     executeCustomJsCode(
       "const modelViewer = document.getElementById(\"$_viewerId\");"
-      "modelViewer.cameraOrbit = \"0deg 75deg 105%\" ;",
+      "modelViewer.cameraOrbit = \"0deg 75deg 105%\";",
+    );
+  }
+
+  @override
+  void startRotation({int? rotationSpeed = 10}) {
+    executeCustomJsCode(
+      "const modelViewer = document.getElementById(\"$_viewerId\");"
+      "modelViewer.autoRotateDelay = \"500\";"
+      "modelViewer.autoRotate = \"true\";"
+      "modelViewer.rotationPerSecond = \"${rotationSpeed}deg\";",
+    );
+  }
+
+  @override
+  void pauseRotation() {
+    executeCustomJsCode(
+      "const modelViewer = document.getElementById(\"$_viewerId\");"
+      "modelViewer.autoRotate = \"false\";"
+      "modelViewer.rotationPerSecond = \"0deg\";",
+    );
+  }
+
+  @override
+  void stopRotation() {
+    executeCustomJsCode(
+      "const modelViewer = document.getElementById(\"$_viewerId\");"
+      "modelViewer.autoRotate = \"false\";"
+      "modelViewer.rotationPerSecond = \"0deg\";"
+      "modelViewer.resetTurntableRotation(0);",
     );
   }
 
   @override
   void executeCustomJsCode(String code) {
-    js.context.callMethod(
-      "customEvaluate",
-      [code],
-    );
+    _evaluate(code);
   }
 
   @override
   Future<dynamic> executeCustomJsCodeWithResult(String code) async {
-    final js.JsArray<dynamic> result =
-        await js.context.callMethod("customEvaluateWithResult", [code]);
-    return result.toList();
+    return _evaluateWithResult(code)
+        .toDart
+        .map((value) => value.dartify())
+        .toList();
   }
 }

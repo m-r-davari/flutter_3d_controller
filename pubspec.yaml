@@ -1,6 +1,6 @@
 name: flutter_3d_controller
 description: The most complete Flutter package for rendering interactive 3D models in various formats (GLB, GLTF, OBJ, FBX), with the ability to control animations, textures, camera, and more.
-version: 2.2.0
+version: 2.4.0
 homepage: https://github.com/m-r-davari/flutter_3d_controller
 
 topics:
@@ -23,6 +23,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  web: ^1.1.0
   path: ^1.9.0
   vector_math: ^2.1.4
   http: ^1.2.2

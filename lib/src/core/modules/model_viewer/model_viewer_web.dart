@@ -1,16 +1,20 @@
-// ignore_for_file: avoid_web_libraries_in_flutter
 import 'dart:async';
+import 'dart:js_interop';
+import 'dart:ui_web' as ui_web;
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
+import 'package:web/web.dart' as web;
+
 import 'html_builder.dart';
 import 'model_viewer.dart';
-import 'dart_ui_web_fake.dart' if (dart.library.ui_web) 'dart:ui_web' as ui_web;
-import 'dart:html' as html;
 
 class ModelViewerState extends State<ModelViewer> {
+  static Future<Set<String>>? _assetKeys;
+
   bool _isLoading = true;
   String _uniqueViewType = UniqueKey().toString();
-  html.DivElement? htmlWebElement;
+  web.HTMLDivElement? htmlWebElement;
   bool firstDomLoad = true;
 
   @override
@@ -47,7 +51,7 @@ class ModelViewerState extends State<ModelViewer> {
         viewType: 'model-viewer-html-$_uniqueViewType',
         onPlatformViewCreated: (id) async {
           if (firstDomLoad) {
-            final event = html.CustomEvent('CustomDOMContentLoaded');
+            final event = web.CustomEvent('CustomDOMContentLoaded');
             await Future.delayed(Duration.zero);
             htmlWebElement?.dispatchEvent(event);
           }
@@ -56,51 +60,89 @@ class ModelViewerState extends State<ModelViewer> {
     }
   }
 
+  Future<Set<String>> _loadAssetKeys() async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    return manifest.listAssets().toSet();
+  }
+
+  Future<String> _resolveModelSrc(String src) async {
+    final uri = Uri.tryParse(src);
+    if (uri == null || uri.hasScheme || src.startsWith('/')) {
+      return src;
+    }
+
+    final keys = await (_assetKeys ??= _loadAssetKeys());
+    const prefix = 'assets/';
+    // Prefer a previously valid web URL when both interpretations exist.
+    if (src.startsWith(prefix) && keys.contains(src.substring(prefix.length))) {
+      return src;
+    }
+
+    return keys.contains(src) ? ui_web.assetManager.getAssetUrl(src) : src;
+  }
+
   /// To generate the HTML code for using the model viewer.
   Future<void> _generateModelViewerHtml() async {
+    final viewType = _uniqueViewType;
+    final src = await _resolveModelSrc(widget.src);
     final htmlTemplate = await rootBundle.loadString(
         'packages/flutter_3d_controller/assets/model_viewer_template.html');
 
-    final htmlStr = _buildHTML(htmlTemplate);
+    if (!mounted || viewType != _uniqueViewType) {
+      return;
+    }
+    final htmlStr = _buildHTML(htmlTemplate, src);
 
     ui_web.platformViewRegistry.registerViewFactory(
       'model-viewer-html-$_uniqueViewType',
       (viewId) {
         // Create a DivElement to hold the content
-        final element = html.DivElement()
+        final element = web.HTMLDivElement()
           ..style.border = 'none'
           ..style.height = '100%'
           ..style.width = '100%';
 
-        element.setInnerHtml(htmlStr,
-            treeSanitizer: html.NodeTreeSanitizer.trusted);
+        element.innerHTML = htmlStr.toJS;
 
         // Create a ScriptElement to add custom JavaScript
-        final scriptElement = html.ScriptElement();
+        final scriptElement = web.HTMLScriptElement();
         scriptElement.type = 'text/javascript';
-        scriptElement.text = widget.relatedJs;
-        element.append(scriptElement);
+        scriptElement.textContent = widget.relatedJs;
+        element.appendChild(scriptElement);
 
-        element.addEventListener('CustomDOMContentLoaded', (event) {
-          final modelViewerElement = element.querySelector('#${widget.id}');
-          modelViewerElement?.addEventListener('progress', (dynamic mvEvent) {
-            final progress =
-                double.tryParse(mvEvent.detail['totalProgress'].toString()) ??
-                    0;
-            if (progress == 0 || progress == 1.0) {
-              return;
-            }
-            widget.onProgress?.call(progress);
-          });
-          modelViewerElement?.addEventListener('load', (dynamic mvEvent) {
-            widget.onProgress?.call(1.0);
-            widget.onLoad?.call(mvEvent.detail['url'].toString());
-          });
-          modelViewerElement?.addEventListener('error', (dynamic mvEvent) {
-            widget.onError?.call(mvEvent.detail['sourceError'].toString());
-          });
-          firstDomLoad = false;
-        });
+        element.addEventListener(
+            'CustomDOMContentLoaded',
+            (web.Event event) {
+              final modelViewerElement = element.querySelector('#${widget.id}');
+              modelViewerElement?.addEventListener(
+                  'progress',
+                  (web.CustomEvent mvEvent) {
+                    final progress =
+                        _ModelEventDetail(mvEvent.detail! as JSObject)
+                                .totalProgress ??
+                            0;
+                    if (progress == 0 || progress == 1.0) {
+                      return;
+                    }
+                    widget.onProgress?.call(progress);
+                  }.toJS);
+              modelViewerElement?.addEventListener(
+                  'load',
+                  (web.CustomEvent mvEvent) {
+                    widget.onProgress?.call(1.0);
+                    final detail =
+                        _ModelEventDetail(mvEvent.detail! as JSObject);
+                    widget.onLoad?.call(_jsString(detail.url));
+                  }.toJS);
+              modelViewerElement?.addEventListener(
+                  'error',
+                  (web.CustomEvent mvEvent) {
+                    final detail =
+                        _ModelEventDetail(mvEvent.detail! as JSObject);
+                    widget.onError?.call(_jsString(detail.sourceError));
+                  }.toJS);
+              firstDomLoad = false;
+            }.toJS);
 
         htmlWebElement = element;
 
@@ -111,8 +153,8 @@ class ModelViewerState extends State<ModelViewer> {
     setState(() => _isLoading = false);
   }
 
-  String _buildHTML(final String htmlTemplate) {
-    if (widget.src.startsWith('file://')) {
+  String _buildHTML(String htmlTemplate, String src) {
+    if (src.startsWith('file://')) {
       // Local file URL can't be used in Flutter web.
       debugPrint("file:// URL scheme can't be used in Flutter web.");
       throw ArgumentError("file:// URL scheme can't be used in Flutter web.");
@@ -124,7 +166,7 @@ class ModelViewerState extends State<ModelViewer> {
         '',
       ),
       // Attributes
-      src: widget.src,
+      src: src,
       alt: widget.alt,
       poster: widget.poster,
       loading: widget.loading,
@@ -191,3 +233,12 @@ class ModelViewerState extends State<ModelViewer> {
     );
   }
 }
+
+extension type _ModelEventDetail(JSObject _) implements JSObject {
+  external double? get totalProgress;
+  external JSAny? get url;
+  external JSAny? get sourceError;
+}
+
+@JS('String')
+external String _jsString(JSAny? value);

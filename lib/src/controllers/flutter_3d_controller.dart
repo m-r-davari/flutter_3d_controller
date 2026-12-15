@@ -115,4 +115,31 @@ class Flutter3DController extends IFlutter3DController {
       throw Flutter3dControllerLoadingException();
     }
   }
+
+  @override
+  void startRotation({int rotationSpeed = 10}) {
+    if (onModelLoaded.value) {
+      _repository?.startRotation(rotationSpeed: rotationSpeed);
+    } else {
+      throw Flutter3dControllerLoadingException();
+    }
+  }
+
+  @override
+  void pauseRotation() {
+    if (onModelLoaded.value) {
+      _repository?.pauseRotation();
+    } else {
+      throw Flutter3dControllerLoadingException();
+    }
+  }
+
+  @override
+  void stopRotation() {
+    if (onModelLoaded.value) {
+      _repository?.stopRotation();
+    } else {
+      throw Flutter3dControllerLoadingException();
+    }
+  }
 }
