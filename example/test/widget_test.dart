@@ -8,5 +8,5 @@
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('F3dC smoke test', (WidgetTester tester) async {});
+  testWidgets('F3DC usage test', (WidgetTester tester) async {});
 }
