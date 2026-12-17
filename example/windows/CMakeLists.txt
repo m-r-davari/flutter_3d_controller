@@ -2,6 +2,11 @@
 cmake_minimum_required(VERSION 3.14)
 project(example LANGUAGES CXX)
 
+# ---------------------
+# Fix MSVC STL1011 error for deprecated coroutines in flutter_inappwebview_windows.
+add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
+# ---------------------
+
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
 set(BINARY_NAME "example")
