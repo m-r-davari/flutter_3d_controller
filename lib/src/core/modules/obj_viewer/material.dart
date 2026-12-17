@@ -200,9 +200,12 @@ Future<MapEntry<String, Image>?> loadTexture(
     return MapEntry(fileName, image);
   } else {
     // try to load image from asset in subdirectories
+    final paths = isAsset && path.style == path.Style.windows
+        ? path.posix
+        : path.context;
     final List<String> dirList = fileName.split(RegExp(r'[/\\]+'));
     while (dirList.isNotEmpty) {
-      fileName = path.join(basePath, path.joinAll(dirList));
+      fileName = paths.join(basePath, paths.joinAll(dirList));
       try {
         image = await loadImageFromAsset(fileName, isAsset: isAsset);
       } catch (_) {}

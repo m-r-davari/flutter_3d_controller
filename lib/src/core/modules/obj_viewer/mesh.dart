@@ -82,7 +82,9 @@ Future<List<Mesh>> loadObj(String fileName, bool normalized,
   String? materialName;
   String? objectlName;
   String? groupName;
-  String basePath = path.dirname(fileName);
+  final windowsAsset = isAsset && url == null && path.style == path.Style.windows;
+  final paths = windowsAsset ? path.posix : path.context;
+  final basePath = paths.dirname(fileName);
 
   String data;
   onProgress?.call(0.1);
@@ -118,7 +120,7 @@ Future<List<Mesh>> loadObj(String fileName, bool normalized,
         if (url != null) {
           mtlFileName = parts[1];
         } else {
-          mtlFileName = path.join(basePath, parts[1]);
+          mtlFileName = paths.join(basePath, parts[1]);
         }
         materials = await loadMtl(mtlFileName, isAsset: isAsset, url: url);
         break;
