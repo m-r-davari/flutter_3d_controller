@@ -1,10 +1,10 @@
-import 'package:flutter_3d_controller/src/data/repositories/i_flutter_3d_repository.dart';
-import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_datasource.dart';
+import 'package:flutter_3d_controller/src/data/repositories/i_flutter_3d_controller_repository.dart';
+import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_controller_datasource.dart';
 
-class Flutter3DRepository extends IFlutter3DRepository {
-  final IFlutter3DDatasource _datasource;
+class Flutter3DCRepository extends IFlutter3DCRepository {
+  final IFlutter3DCDatasource _datasource;
 
-  Flutter3DRepository(this._datasource);
+  Flutter3DCRepository(this._datasource);
 
   @override
   void playAnimation({String? animationName, int loopCount = 0}) {

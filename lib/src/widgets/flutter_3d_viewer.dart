@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_3d_controller/src/controllers/flutter_3d_controller.dart';
 import 'package:flutter_3d_controller/src/core/modules/obj_viewer/obj_viewer.dart';
-import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_datasource.dart';
-import 'package:flutter_3d_controller/src/data/repositories/flutter_3d_repository.dart';
+import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_controller_datasource.dart';
+import 'package:flutter_3d_controller/src/data/repositories/flutter_3d_controller_repository.dart';
 import 'package:flutter_3d_controller/src/core/modules/model_viewer/model_viewer.dart';
 import 'package:flutter_3d_controller/src/utils/utils.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -102,7 +102,7 @@ class _Flutter3DViewerState extends State<Flutter3DViewer> {
     _controller = widget.controller ?? Flutter3DController();
     if (kIsWeb) {
       _controller
-          .init(Flutter3DRepository(IFlutter3DDatasource(_id, null, false)));
+          .init(Flutter3DCRepository(IFlutter3DCDatasource(_id, null, false)));
     }
     super.initState();
   }
@@ -160,8 +160,8 @@ class _Flutter3DViewerState extends State<Flutter3DViewer> {
                 ? null
                 : (InAppWebViewController value) {
                     _controller.init(
-                      Flutter3DRepository(
-                        IFlutter3DDatasource(
+                      Flutter3DCRepository(
+                        IFlutter3DCDatasource(
                           _id,
                           value,
                           widget.activeGestureInterceptor,

@@ -1,16 +1,16 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_3d_controller/src/controllers/i_flutter_3d_controller.dart';
-import 'package:flutter_3d_controller/src/data/repositories/i_flutter_3d_repository.dart';
+import 'package:flutter_3d_controller/src/data/repositories/i_flutter_3d_controller_repository.dart';
 import 'package:flutter_3d_controller/src/core/exception/flutter_3d_controller_exception.dart';
 
 class Flutter3DController extends IFlutter3DController {
-  IFlutter3DRepository? _repository;
+  IFlutter3DCRepository? _repository;
 
   Flutter3DController();
 
   ValueNotifier<bool> onModelLoaded = ValueNotifier<bool>(false);
 
-  void init(IFlutter3DRepository repository) {
+  void init(IFlutter3DCRepository repository) {
     _repository = repository;
   }
 

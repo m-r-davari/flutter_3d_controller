@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import 'model_viewer_stub.dart'
-    if (dart.library.io) 'model_viewer_mobile.dart'
+    if (dart.library.io) 'model_viewer_io.dart'
     if (dart.library.js_interop) 'model_viewer_web.dart';
 
 enum Loading { auto, lazy, eager }
