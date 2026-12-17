@@ -1,6 +1,6 @@
 import 'dart:convert' show htmlEscape;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'model_viewer.dart';
 
@@ -61,7 +61,7 @@ abstract class HTMLBuilder {
     final String? scale,
 
     // CSS Styles
-    final Color backgroundColor = Colors.transparent,
+    final Color backgroundColor = const Color(0x00000000),
     // default progress bar color
     final Color? progressBarColor,
 

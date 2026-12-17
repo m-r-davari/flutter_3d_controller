@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_3d_controller/src/controllers/flutter_3d_controller.dart';
 import 'package:flutter_3d_controller/src/core/modules/obj_viewer/obj_viewer.dart';
 import 'package:flutter_3d_controller/src/data/datasources/i_flutter_3d_datasource.dart';
@@ -15,7 +15,7 @@ class Flutter3DViewer extends StatefulWidget {
   /// Src address of 3d model, could be asset address, url or file address.
   final String src;
 
-  /// Default progressBar color, use [Colors.transparent] to hide progress bar.
+  /// Default progressBar color, use `Colors.transparent` to hide progress bar.
   final Color? progressBarColor;
 
   /// If true the flutter_3d_controller will add gesture interceptor layer

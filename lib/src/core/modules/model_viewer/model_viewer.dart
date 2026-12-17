@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import 'model_viewer_stub.dart'
@@ -34,7 +34,7 @@ class JavascriptChannel {
 class ModelViewer extends StatefulWidget {
   const ModelViewer({
     required this.src,
-    this.backgroundColor = Colors.transparent,
+    this.backgroundColor = const Color(0x00000000),
     this.progressBarColor,
     this.alt,
     this.poster,
@@ -518,11 +518,11 @@ class ModelViewer extends StatefulWidget {
   // CSS Styles
 
   /// The backgroundColor of the [ModelViewer]'s WebView.
-  /// Defaults to [Colors.transparent].
+  /// Defaults to `Colors.transparent`.
   final Color backgroundColor;
 
   /// The progressBarColor of the [ModelViewer]'s default loading progress bar.
-  /// Defaults to [Colors.grey].
+  /// Defaults to `Colors.grey`.
   final Color? progressBarColor;
 
   // Augmented Related CSS
