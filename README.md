@@ -218,9 +218,9 @@ dependencies:
 
 ##
 
-### `AndroidManifest.xml` (Android only)
+### `Setup for Android`
 
-Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
+**AndroidManifest.xml:** Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
 
 ```diff
 
@@ -236,9 +236,7 @@ Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
             android:name=".MainActivity"
 ```
 
-### `app/build.gradle` (Android only)
-
-Change minSdkVersion to 21.
+*+*app/build.gradle:*+* Change minSdkVersion to 21.
 
     defaultConfig {
         ...
@@ -248,9 +246,9 @@ Change minSdkVersion to 21.
 
 ##
 
-### `Info.plist` (iOS only)
+### `Setup for iOS`
 
-To use this package on iOS, you need to opt-in to the embedded views preview
+**Info.plist:** To use this package on iOS, you need to opt-in to the embedded views preview
 by adding a boolean property to your app's `ios/Runner/Info.plist` file, with
 the key `io.flutter.embedded_views_preview` and the value `YES`:
 
@@ -261,9 +259,9 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 
 ##
 
-### `web/index.html` (Web only)
+### `Setup for Web`
 
-Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
+*+*web/index.html:*+* Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
 
 ```html
 <head>
@@ -274,15 +272,13 @@ Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so
 
 ##
 
-### `Outgoing Connections(Client)` (macOS only)
+### `Setup for macOS`
 
-For loading 3D models in *macOS* you need to configure the macOS App Sandbox by *enabling* the `Outgoing Connections (Client)` option in your `MacOS` XCode Project, under `Runner > Signing & Capabilities`.
+**Outgoing Connections(Client):** For loading 3D models in *macOS* you need to configure the macOS App Sandbox by *enabling* the `Outgoing Connections (Client)` option in your `MacOS` XCode Project, under `Runner > Signing & Capabilities`.
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_runner_config_sc.png" alt="macOS_runner_sc" width="60%"/>
 
-### `AppDelegate.html` (macOS only)
-
-Add the following codes to your macOS `AppDelegate` file to support transparent background for *flutter_3d_controller*
+**AppDelegate.html:** Add the following codes to your macOS `AppDelegate` file to support transparent background for *flutter_3d_controller*
 
 ```swift
 import flutter_inappwebview_macos
@@ -303,33 +299,32 @@ extension InAppWebView {
 
 ##
 
-### `Windows Installation Guide`
+### `Setup for Windows`
 
-1- Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
+Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
 
-2- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). **(No need to install the Visual Studio IDE.)**
+Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). **(No need to install the Visual Studio IDE)**
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide1.PNG" alt="Windows_guide1_sc" width="60%"/> 
 
-3- Select **'Desktop development with C++'** and leave the optional checkboxes under **'Installation details'** at their default settings.
+Select **'Desktop development with C++'** and leave the optional checkboxes under **'Installation details'** at their default settings.
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide2.PNG" alt="Windows_guide2_sc" width="60%"/>
 
-4-Add the following code to the top of `yourProject/windows/CMakeLists.txt` file.
+Add the following code to the top of `yourProject/windows/CMakeLists.txt` file.
 
-   ```cmake
-   # Fix the MSVC STL1011 error caused by deprecated coroutines in flutter_inappwebview_windows.
+```cmake
+    # Fix the MSVC STL1011 error caused by deprecated coroutines in flutter_inappwebview_windows.
    add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
-   ```
+```
 
    <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide.PNG" alt="Windows_guide3_sc" width="60%"/>
 
-5- Run `flutter doctor` and check the Windows section. If everything is configured correctly, you should see output similar to the image below.
+Run `flutter doctor` and check the Windows section. If everything is configured correctly, you should see output similar to the image below.
 
    <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide4.PNG" alt="Windows setup verification" width="60%"/>
 
 ##
-
 ## Frequently Asked Questions
 - **Desktop(macOS) rare issues** : You may experience unexpected issues in desktop(macOS) beta version.
 - **The 3D model could not load** : First check the example, if models in examples loads, may be there is problem with your model or your model path.
