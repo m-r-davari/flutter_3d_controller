@@ -3,6 +3,10 @@ description: The most complete Flutter package for rendering interactive 3D mode
 version: 2.4.0
 homepage: https://github.com/m-r-davari/flutter_3d_controller
 
+screenshots:
+  - description: Flutter 3D Controller logo
+    path: branding/flutter_3d_controller_final.png
+
 topics:
   - "model-viewer"
   - "models3d"

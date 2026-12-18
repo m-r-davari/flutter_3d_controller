@@ -1,4 +1,6 @@
-# Flutter 3D Controller
+![Flutter 3D Controller banner](branding/flutter_3d_controller_banner_final.png)
+
+# <img src="branding/flutter_3d_controller_final.png" alt="" width="44" align="middle"> Flutter 3D Controller
 
 The most complete Flutter package for rendering interactive 3D models in various formats (**GLB**, **GLTF**, **OBJ**, **FBX**), with the ability to control animations, textures, camera, and more.
 
