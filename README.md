@@ -289,7 +289,6 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 
   On Android, iOS and macOS the bundled decoder is used automatically.
 
-### `Outgoing Connections(Client)` (macOS only)
 ##
 
 ### `Setup for macOS`
