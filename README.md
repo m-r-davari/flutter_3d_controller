@@ -236,7 +236,7 @@ dependencies:
             android:name=".MainActivity"
 ```
 
-*+*app/build.gradle:*+* Change minSdkVersion to 21.
+***app/build.gradle:*** Change minSdkVersion to 21.
 
     defaultConfig {
         ...
@@ -261,7 +261,7 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 
 ### `Setup for Web`
 
-*+*web/index.html:*+* Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
+***web/index.html:*** Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
 
 ```html
 <head>
