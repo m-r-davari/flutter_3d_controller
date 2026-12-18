@@ -145,8 +145,9 @@ class ModelViewerState extends State<ModelViewer> {
             ..add(html);
           await response.close();
         case '/model_viewer.min.js':
+        case '/meshopt_decoder.min.js':
           final code = await _readAsset(
-            'packages/flutter_3d_controller/assets/model_viewer.min.js',
+            'packages/flutter_3d_controller/assets${request.uri.path}',
           );
           response
             ..statusCode = HttpStatus.ok
