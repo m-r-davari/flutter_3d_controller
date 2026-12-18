@@ -65,7 +65,7 @@ Notably, when testing **other available packages**, users may experience **gestu
 
 ## Desktop(macOS & Windows) Samples
 
-<img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_model_sc.png" alt="macOS_Model1" width="48.25%"/> <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/windows_model_sc.png" alt="Windows_Model" width="48.25%"/> 
+<img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_model_sc.png" alt="macOS_Model1" width="48.25%"/> <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/windows_model_sc.png" alt="Windows_Model" width="48.5%"/> 
 
 
 ## Notes
