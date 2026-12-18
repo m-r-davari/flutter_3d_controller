@@ -216,6 +216,8 @@ dependencies:
   flutter_3d_controller: ^2.4.0
 ```
 
+##
+
 ### `AndroidManifest.xml` (Android only)
 
 Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
@@ -244,6 +246,8 @@ Change minSdkVersion to 21.
         ...
     }
 
+##
+
 ### `Info.plist` (iOS only)
 
 To use this package on iOS, you need to opt-in to the embedded views preview
@@ -255,7 +259,7 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
   <true/>
 ```
 
-#
+##
 
 ### `web/index.html` (Web only)
 
@@ -296,6 +300,14 @@ extension InAppWebView {
     }
 }
 ```
+
+##
+
+### `Install Nuget` (Windows only)
+
+- Install Nuget CLI on Windows: [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) set it in your PATH environment variable
+
+##
 
 ## Frequently Asked Questions
 - **Desktop(macOS) rare issues** : You may experience unexpected issues in desktop(macOS) beta version.
