@@ -1,22 +1,25 @@
 ![Flutter 3D Controller banner](https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/flutter_3d_controller_banner_fc.png)
 
-# <img src="screenshots/logo.png" alt="" width="36" height="36" align="texttop"> Flutter 3D Controller
+# <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/flutter_3d_controller_icon_fc.png" alt="logo" width="36" height="36" align="texttop"> Flutter 3D Controller
 
 The most complete Flutter package for rendering interactive 3D models in various formats (**GLB**, **GLTF**, **OBJ**, **FBX**), with the ability to control animations, textures, camera, and more.
 
 # Why Flutter 3D Controller?
 
-The ***Flutter 3D Controller*** package is the most comprehensive solution for rendering various 3D model formats, offering extensive functionality to give users optimal control over 3D models.
+The ***Flutter 3D Controller*** package is the most comprehensive solution for rendering various 3D model formats in Flutter, offering extensive functionality to give users optimal control over 3D models.
+
+Flutter 3D Controller offers **unmatched cross-platform support** by covering all five platforms: **Android, iOS, Web, macOS, and Windows**.
 
 It leads in implementing new features, while **some other packages have just copied Flutter 3D Controller's features and code** without proper credit or adherence to licensing.
 
-Notably, when testing **other available packages**, users may experience **gesture malfunctions** on iOS and certain Android devices. However, **Flutter 3D Controller** is the first and only package to **resolve this issue** with its **gesture interceptor feature**, introduced in **version 2.0.0**, released on **October 5, 2024**.
+Notably, when testing **other available packages**, Users may experience **gesture malfunctions** on iOS and certain Android devices when a clickable widget overlays the 3D model.
+However, **Flutter 3D Controller** is the first and only package to **resolve this issue** by its **gesture interceptor feature**, introduced in **version 2.0.0**, released on **October 5, 2024**.
 
 ## Features
 
 - Mobile, Web, macOS **stable** version (fully support **glb**, **gltf** and **obj** format)
-- Wasm support 🆕
 - Windows Support(Beta) 🆕
+- Wasm support 🆕
 - Load 3D model from assets
 - Load 3D model from URL
 - Load 3D model from device storage
@@ -65,7 +68,7 @@ Notably, when testing **other available packages**, users may experience **gestu
 
 ## Desktop(macOS & Windows) Samples
 
-<img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_model_sc.png" alt="macOS_Model1" width="48.25%"/> <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/windows_model_sc.png" alt="Windows_Model" width="48.25%"/> 
+<img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_model_sc.png" alt="macOS_Model1" width="48.25%"/> <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/windows_model_sc.png" alt="Windows_Model" width="48.75%"/> 
 
 
 ## Notes
