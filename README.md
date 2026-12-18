@@ -1,4 +1,4 @@
-![Flutter 3D Controller banner](branding/flutter_3d_controller_banner_final.png)
+![Flutter 3D Controller banner](https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/flutter_3d_controller_banner_fc.png)
 
 # <img src="branding/flutter_3d_controller_icon.png" alt="" width="36" height="36" align="texttop"> Flutter 3D Controller
 
