@@ -47,6 +47,7 @@ However, **Flutter 3D Controller** is the first and only package to **resolve th
 - Reset camera orbit
 - Default loading progressbar color
 - Enable/disable touch control
+- Supports **Meshopt-compressed** for GLB and glTF (compressed models load faster) 🆕
 
 <!--
 ## Todo (Next Versions)
@@ -216,7 +217,7 @@ Flutter3DViewer.obj(
 
 ```yaml
 dependencies:
-  flutter_3d_controller: ^2.4.0
+  flutter_3d_controller: ^3.0.0
 ```
 
 ##

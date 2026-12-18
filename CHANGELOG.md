@@ -1,3 +1,17 @@
+## v3.0.0
+
+🚀 **One package, five platforms!** Flutter 3D Controller now supports Android, iOS, Web, macOS, and **Windows**.
+
+### Features
+* Add Windows support.
+* Add support for Meshopt-compressed GLB and glTF models.
+* Add a new package banner and icon.
+
+### Fixes
+* Fix Android build issues on newer Android versions.
+
+
+
 ## v2.4.0
 
 ### Features
