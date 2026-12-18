@@ -220,7 +220,7 @@ dependencies:
 
 ### `Setup for Android`
 
-**-AndroidManifest.xml:** Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
+**<ins>AndroidManifest.xml:</ins>** Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
 
 ```diff
 
@@ -236,7 +236,7 @@ dependencies:
             android:name=".MainActivity"
 ```
 
-**-app/build.gradle:** Change minSdkVersion to 21.
+**<u>app/build.gradle:</u>** Change minSdkVersion to 21.
 
     defaultConfig {
         ...
