@@ -65,7 +65,7 @@ Notably, when testing **other available packages**, users may experience **gestu
 
 ## Desktop(macOS & Windows) Samples
 
-<img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_model_sc.png" alt="macOS_Model1" width="48.25%"/> <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/windows_model_sc.png" alt="Windows_Model" width="48.75%"/> 
+<img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_model_sc.png" alt="macOS_Model1" width="48.25%"/> <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/windows_model_sc.png" alt="Windows_Model" width="48.25%"/> 
 
 
 ## Notes
@@ -311,7 +311,7 @@ extension InAppWebView {
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide1.PNG" alt="Windows_guide1_sc" width="60%"/> 
 
-3- Select **Desktop development with C++** and leave the optional checkboxes under **Installation details** at their default settings.
+3- Select **'Desktop development with C++'** and leave the optional checkboxes under **'Installation details'** at their default settings.
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide2.PNG" alt="Windows_guide2_sc" width="60%"/>
 
