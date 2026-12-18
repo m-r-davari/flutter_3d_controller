@@ -306,7 +306,8 @@ extension InAppWebView {
 ### `Windows Installation Guide`
 
 1- Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
-2- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). ***(You do not need to install the Visual Studio IDE.)***
+
+2- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). **(No need to install the Visual Studio IDE.)**
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide1.PNG" alt="Windows_guide1_sc" width="60%"/> 
 
@@ -314,7 +315,18 @@ extension InAppWebView {
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide2.PNG" alt="Windows_guide2_sc" width="60%"/>
 
+4-Add the following code to the top of `yourProject/windows/CMakeLists.txt` file.
 
+   ```cmake
+   # Fix the MSVC STL1011 error caused by deprecated coroutines in flutter_inappwebview_windows.
+   add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
+   ```
+
+   <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide.PNG" alt="Windows_guide3_sc" width="60%"/>
+
+5- Run `flutter doctor` and check the Windows section. If everything is configured correctly, you should see output similar to the image below.
+
+   <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide4.PNG" alt="Windows setup verification" width="60%"/>
 
 ##
 
