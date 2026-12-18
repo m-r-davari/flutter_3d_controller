@@ -236,7 +236,7 @@ dependencies:
             android:name=".MainActivity"
 ```
 
-**<u>app/build.gradle:</u>** Change minSdkVersion to 21.
+**<ins>app/build.gradle:</ins>** Change minSdkVersion to 21.
 
     defaultConfig {
         ...
@@ -248,7 +248,7 @@ dependencies:
 
 ### `Setup for iOS`
 
-**-Info.plist:** To use this package on iOS, you need to opt-in to the embedded views preview
+**<ins>Info.plist:</ins>** To use this package on iOS, you need to opt-in to the embedded views preview
 by adding a boolean property to your app's `ios/Runner/Info.plist` file, with
 the key `io.flutter.embedded_views_preview` and the value `YES`:
 
@@ -261,7 +261,7 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 
 ### `Setup for Web`
 
-**-web/index.html:** Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
+**<ins>web/index.html:</ins>** Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
 
 ```html
 <head>
@@ -274,11 +274,11 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 
 ### `Setup for macOS`
 
-**-Outgoing Connections(Client):** For loading 3D models in *macOS* you need to configure the macOS App Sandbox by *enabling* the `Outgoing Connections (Client)` option in your `MacOS` XCode Project, under `Runner > Signing & Capabilities`.
+**<ins>Outgoing Connections(Client):</ins>** For loading 3D models in *macOS* you need to configure the macOS App Sandbox by *enabling* the `Outgoing Connections (Client)` option in your `MacOS` XCode Project, under `Runner > Signing & Capabilities`.
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/macos_runner_config_sc.png" alt="macOS_runner_sc" width="60%"/>
 
-**-AppDelegate.html:** Add the following codes to your macOS `AppDelegate` file to support transparent background for *flutter_3d_controller*
+**<ins>AppDelegate.html:</ins>** Add the following codes to your macOS `AppDelegate` file to support transparent background for *flutter_3d_controller*
 
 ```swift
 import flutter_inappwebview_macos
@@ -301,9 +301,9 @@ extension InAppWebView {
 
 ### `Setup for Windows`
 
-**-Nuget CLI:** Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
+**<ins>Nuget CLI:</ins>** Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
 
-**-Build Tools:** Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). **(No need to install the Visual Studio IDE)**
+**<ins>Build Tools:</ins>** Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). **(No need to install the Visual Studio IDE)**
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide1.PNG" alt="Windows_guide1_sc" width="60%"/> 
 
@@ -311,7 +311,7 @@ Select **'Desktop development with C++'** and leave the optional checkboxes unde
 
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide2.PNG" alt="Windows_guide2_sc" width="60%"/>
 
-**-CMakeLists:** Add the following code to the top of `yourProject/windows/CMakeLists.txt` file.
+**<ins>CMakeLists:</ins>** Add the following code to the top of `yourProject/windows/CMakeLists.txt` file.
 
 ```cmake
     # Fix the MSVC STL1011 error caused by deprecated coroutines in flutter_inappwebview_windows.
