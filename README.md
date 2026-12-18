@@ -305,10 +305,10 @@ extension InAppWebView {
 
 ### `Windows Installation Guide`
 
-- Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
-- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). ***(You do not need to install the Visual Studio IDE.)***
+1- Install the [NuGet CLI](https://learn.microsoft.com/en-us/nuget/install-nuget-client-tools?tabs=windows#nugetexe-cli) and add it to your `PATH` environment variable.
+2- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads). ***(You do not need to install the Visual Studio IDE.)***
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide1.PNG" alt="Windows_guide1_sc" width="60%"/> 
-- Select **Desktop development with C++** and leave the optional checkboxes under **Installation details** at their default settings.
+3- Select **Desktop development with C++** and leave the optional checkboxes under **Installation details** at their default settings.
 <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide2.PNG" alt="Windows_guide2_sc" width="60%"/>
 
 
