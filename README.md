@@ -16,7 +16,7 @@ Notably, when testing **other available packages**, users may experience **gestu
 
 - Mobile, Web, macOS **stable** version (fully support **glb**, **gltf** and **obj** format)
 - Wasm support 🆕
-- Windows Support 🆕
+- Windows Support(Beta) 🆕
 - Load 3D model from assets
 - Load 3D model from URL
 - Load 3D model from device storage
@@ -255,6 +255,8 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
   <true/>
 ```
 
+#
+
 ### `web/index.html` (Web only)
 
 Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so:
@@ -265,6 +267,8 @@ Modify the `<head>` tag of your `web/index.html` to load the JavaScript, like so
     <script type="module" src="./assets/packages/flutter_3d_controller/assets/model_viewer.min.js" defer></script>
 </head>
 ```
+
+##
 
 ### `Outgoing Connections(Client)` (macOS only)
 
@@ -301,4 +305,4 @@ extension InAppWebView {
 
 
 ## More Info
-This package uses Google's [model-viewer](https://modelviewer.dev) to render 3D models and it may have some issue in rendering some models/textures, the core of package (Model Viewer) will change in future to support all type of 3D models.
+This package uses Google's [model-viewer](https://modelviewer.dev) to render 3D models and it may have some issue in rendering some models/textures, the core of package (Model Viewer) may change in future to support all type of 3D models.
