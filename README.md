@@ -314,8 +314,8 @@ Select **'Desktop development with C++'** and leave the optional checkboxes unde
 **<ins>CMakeLists:</ins>** Add the following code to the top of `yourProject/windows/CMakeLists.txt` file.
 
 ```cmake
-    # Fix the MSVC STL1011 error caused by deprecated coroutines in flutter_inappwebview_windows.
-   add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
+ # Fix the MSVC STL1011 error caused by deprecated coroutines in flutter_inappwebview_windows.
+ add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
 ```
 
    <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide.PNG" alt="Windows_guide3_sc" width="60%"/>
