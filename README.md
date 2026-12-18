@@ -326,8 +326,8 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 - **Run** `flutter doctor` and check the Windows section. If everything is configured correctly, you should see output similar to the image below.
 
   <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide4.PNG" alt="Windows setup verification" width="60%"/>
-
 ##
+
 ## Frequently Asked Questions
 - **Desktop(Windows) rare issues** : You may experience unexpected issues in desktop(Windows) beta version.
 - **The 3D model could not load** : First check the example, if models in examples loads, may be there is problem with your model or your model path.
