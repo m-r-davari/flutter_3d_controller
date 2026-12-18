@@ -14,9 +14,9 @@ Notably, when testing **other available packages**, users may experience **gestu
 
 ## Features
 
-- Mobile and Web **stable** version (fully support **glb**, **gltf** and **obj** format)
-- Support Wasm 🆕
-- macOS version
+- Mobile, Web, macOS **stable** version (fully support **glb**, **gltf** and **obj** format)
+- Wasm support 🆕
+- Windows Support 🆕
 - Load 3D model from assets
 - Load 3D model from URL
 - Load 3D model from device storage
@@ -55,8 +55,8 @@ Notably, when testing **other available packages**, users may experience **gestu
 - Android
 - iOS
 - Web
-- macOS (Beta)
-- Windows (Coming Soon)
+- macOS
+- Windows (Beta)
 
 ## Mobile & Web Samples
 
