@@ -222,28 +222,28 @@ dependencies:
 
 - **AndroidManifest.xml:** Configure your app's `android/app/src/main/AndroidManifest.xml` as follows:
 
-```diff
-
-+   <uses-permission android:name="android.permission.INTERNET"/>
-
-     <application
-        android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
--       android:label="example">
-+       android:label="example"
-+       android:usesCleartextTraffic="true">
-        <activity
-            android:name=".MainActivity"
-```
+    ```diff
+    
+    +   <uses-permission android:name="android.permission.INTERNET"/>
+    
+         <application
+            android:name="${applicationName}"
+            android:icon="@mipmap/ic_launcher"
+    -       android:label="example">
+    +       android:label="example"
+    +       android:usesCleartextTraffic="true">
+            <activity
+                android:name=".MainActivity"
+    ```
 
 - **app/build.gradle:** Change minSdkVersion to 21.
-```
-    defaultConfig {
-        ...
-        minSdkVersion 21
-        ...
-    }
-```
+    ```
+        defaultConfig {
+            ...
+            minSdkVersion 21
+            ...
+        }
+    ```
 ##
 
 ### `Setup for iOS`
@@ -307,7 +307,7 @@ the key `io.flutter.embedded_views_preview` and the value `YES`:
 
   <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide1.PNG" alt="Windows_guide1_sc" width="60%"/> 
 
-- **Select 'Desktop development with C++'** and leave the optional checkboxes under **'Installation details'** at their default settings.
+  **Select 'Desktop development with C++'** and leave the optional checkboxes under **'Installation details'** at their default settings.
 
   <img src="https://raw.githubusercontent.com/m-r-davari/content-holder/refs/heads/master/flutter_3d_controller/win_guide2.PNG" alt="Windows_guide2_sc" width="60%"/>
 
